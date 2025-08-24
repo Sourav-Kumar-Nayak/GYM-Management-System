@@ -11,7 +11,6 @@ function renderSupplements(supplements) {
         supplementsGrid.innerHTML = '<p>No supplements available.</p>';
         return;
     }
-
     supplements.forEach(supp => {
         const card = document.createElement('div');
         card.className = 'supplement-card';
