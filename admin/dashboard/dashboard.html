@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Management System - Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="dashboard.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <!-- Main Dashboard -->
+    <div id="dashboard">
+        <header>
+            <h1>GymFlow</h1>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </header>
+
+        <nav class="sidebar">
+            <ul>
+                <li><a href="#" data-section="members">Members</a></li>
+                <li><a href="#" data-section="billing">Billing</a></li>
+                <li><a href="#" data-section="notifications">Notifications</a></li>
+                <li><a href="#" data-section="reports">Reports</a></li>
+                <li><a href="#" data-section="supplements">Supplements</a></li>
+                <li><a href="#" data-section="diet">Diet Plans</a></li>
+                <li><a href="#" data-section="profile">Profile</a></li>
+
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <!-- Members Section -->
+            <section id="members" class="content-section active">
+                <h2>Member Management</h2>
+                <div class="section-controls">
+                    <button id="addMemberBtn" class="btn-primary">Add Member</button>
+                    <input type="text" id="memberSearch" placeholder="Search members...">
+                </div>
+
+                <!-- Add/Edit Member Form -->
+                <div id="memberForm" class="form-container hidden">
+                    <h3 id="memberFormTitle">Add New Member</h3>
+                    <form id="memberFormElement">
+                        <input type="hidden" id="memberId">
+                        <input type="text" id="memberName" placeholder="Full Name" required>
+                        <input type="email" id="memberEmail" placeholder="Email" required>
+                        <input type="tel" id="memberPhone" placeholder="Phone Number" required>
+                        <label id="memberGender">Gender</label>
+                        <label><input type="radio" name="memberGender" value="Male"> Male</label>
+                        <label><input type="radio" name="memberGender" value="Female"> Female</label>
+                        <label><input type="radio" name="memberGender" value="Other"> Other</label>
+
+                        <input type="text" id="memberAddress" placeholder="Address" required>
+
+                        <label> Date Of Birth </label>
+                        <input type="date" id="memberDateOfBirth" placeholder="Date Of Birth" required>
+                        <small style="color: gray;">* Member must be at least 5 years old</small>
+                        <input type="number" id="memberHeight" placeholder="Height (cm)" required>
+                        <input type="number" id="memberWeight" placeholder="Weight (kg)" step="0.1" required>
+
+                        <select id="memberPackage" required>
+                            <option value="">Select Package</option>
+                            <option value="1 Month">₹3000 - 1 Month</option>
+                            <option value="3 Months">₹8000 - 3 Months</option>
+                            <option value="6 Months">₹14000 - 6 Months</option>
+                            <option value="12 Months">₹25000 - 12 Months</option>
+                        </select>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="btn-primary">Save Member</button>
+                            <button type="button" id="cancelMemberForm" class="btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Member Details Modal -->
+                <div id="memberDetailsModal" class="modal hidden">
+                    <div class="modal-content">
+                        <span id="closeMemberDetails" class="close-btn" style="position:absolute;top:15px;right:20px;cursor:pointer;font-size:24px;color:#667eea;">&times;</span>
+                        <div id="memberDetailsContent" style="text-align:left; font-size:16px; color:#333;">
+                            <!-- Member details will be injected here -->
+                        </div>
+                    </div>
+                </div>
+
+
+                <div id="membersTable" class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Age</th>
+                                <th>BMI</th>
+                                <th>Membership Expiry Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Billing Section -->
+            <section id="billing" class="content-section">
+                <h2>Billing Management</h2>
+                <div class="section-controls">
+                    <button id="createBillBtn" class="btn-primary">Create Bill</button>
+                    <select id="billFilter">
+                        <option value="all">All Bills</option>
+                        <option value="paid">Paid</option>
+                        <option value="unpaid">Unpaid</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                </div>
+
+                <div id="billForm" class="form-container hidden">
+                    <h3>Create New Bill</h3>
+                    <form id="billFormElement">
+                        <select id="billMember" required>
+                            <option value="">Select Member</option>
+                        </select>
+                        <input type="number" id="billAmount" placeholder="Amount" required>
+                        <input type="date" id="billDueDate" required>
+                        <textarea id="billDescription" placeholder="Description"></textarea>
+                        <div class="form-buttons">
+                            <button type="submit" class="btn-primary">Create Bill</button>
+                            <button type="button" id="cancelBillForm" class="btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="billsTable" class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Member</th>
+                                <th>Amount</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="billsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Notifications Section -->
+            <section id="notifications" class="content-section">
+                <h2>Monthly Notifications</h2>
+                <div class="section-controls">
+                    <button id="sendNotificationBtn" class="btn-primary">Send Notification</button>
+                    <button id="scheduleNotificationBtn" class="btn-secondary">Schedule Monthly</button>
+                </div>
+
+                <div id="notificationForm" class="form-container hidden">
+                    <h3>Send Notification</h3>
+                    <form id="notificationFormElement">
+                        <select id="notificationTarget">
+                            <option value="all">All Members</option>
+                            <option value="specific">Specific Member</option>
+                            <option value="package">By Package</option>
+                        </select>
+                        <select id="specificMember" class="hidden">
+                            <option value="">Select Member</option>
+                        </select>
+                        <select id="packageType" class="hidden">
+                            <option value="">Select Package</option>
+                            <option value="basic">Basic</option>
+                            <option value="premium">Premium</option>
+                            <option value="vip">VIP</option>
+                        </select>
+                        <input type="text" id="notificationSubject" placeholder="Subject" required>
+                        <textarea id="notificationMessage" placeholder="Message" required></textarea>
+                        <div class="form-buttons">
+                            <button type="submit" class="btn-primary">Send</button>
+                            <button type="button" id="cancelNotificationForm" class="btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="notificationHistory" class="table-container">
+                    <h3>Notification History</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Subject</th>
+                                <th>Target</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="notificationHistoryBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="content-section">
+                <h2>Reports</h2>
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h3>Member Report</h3>
+                        <p>Total Members: <span id="totalMembers">0</span></p>
+                        <button class="btn-primary" onclick="exportReport('members')">Export</button>
+                    </div>
+                    <div class="report-card">
+                        <h3>Revenue Report</h3>
+                        <p>Monthly Revenue: $<span id="monthlyRevenue">0</span></p>
+                        <button class="btn-primary" onclick="exportReport('revenue')">Export</button>
+                    </div>
+                    <div class="report-card">
+                        <h3>Package Distribution</h3>
+                        <div id="packageStats"></div>
+                        <button class="btn-primary" onclick="exportReport('packages')">Export</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Supplements Section -->
+            <section id="supplements" class="content-section">
+                <h2>Supplement Store</h2>
+                <div class="section-controls">
+                    <button id="addSupplementBtn" class="btn-primary">Add Supplement</button>
+                </div>
+
+                <div id="supplementForm" class="form-container hidden">
+                    <h3>Add Supplement</h3>
+                    <form id="supplementFormElement">
+                        <input type="text" id="supplementName" placeholder="Supplement Name" required>
+                        <input type="text" id="supplementBrand" placeholder="Brand" required>
+                        <input type="number" id="supplementPrice" placeholder="Price" step="0.01" required>
+                        <input type="number" id="supplementStock" placeholder="Stock Quantity" required>
+                        <textarea id="supplementDescription" placeholder="Description"></textarea>
+                        <div class="form-buttons">
+                            <button type="submit" class="btn-primary">Add Supplement</button>
+                            <button type="button" id="cancelSupplementForm" class="btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="supplementsGrid" class="supplements-grid">
+                </div>
+            </section>
+            <div id="dietModal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close-btn">&times;</span>
+                    <h3 id="modalTitle"></h3>
+                    <p id="modalDesc"></p>
+                    <h5>Meals:</h5>
+                    <ul id="modalMeals"></ul>
+                    <div class="modal-actions">
+                        <button id="editBtn">Edit</button>
+                        <button id="deleteBtn">Delete</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diet Section -->
+            <section id="diet" class="content-section">
+                <h2>Diet Plans</h2>
+
+                <!-- Controls -->
+                <div class="section-controls">
+                    <button id="addDietPlanBtn" class="btn-primary">Add Diet Plan</button>
+                </div>
+
+                <!-- Diet Form -->
+                <div id="dietForm" class="form-container hidden">
+                    <h3>Create Diet Plan</h3>
+                    <form id="dietFormElement">
+                        <input type="text" id="dietPlanName" placeholder="Plan Name" required>
+                        <select id="dietPlanType" required>
+                            <option value="">Select Type</option>
+                            <option value="weight-loss">Weight Loss</option>
+                            <option value="muscle-gain">Muscle Gain</option>
+                            <option value="maintenance">Maintenance</option>
+                        </select>
+                        <textarea id="dietPlanDescription" placeholder="Description" required></textarea>
+                        <textarea id="dietPlanMeals" placeholder="Meal Plan (one per line)" required></textarea>
+                        <div class="form-buttons">
+                            <button type="submit" class="btn-primary">Create Plan</button>
+                            <button type="button" id="cancelDietForm" class="btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Diet Plans Grid -->
+                <div id="dietPlansGrid" class="diet-plans-grid"></div>
+            </section>
+
+            <!-- Diet Plan Modal -->
+            <div id="dietPlanModal" class="modal hidden">
+                <div class="modal-content">
+                    <span id="closeDietModal" class="close-btn">&times;</span>
+                    <div id="dietPlanModalContent"></div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <section id="profile" class="content-section">
+                <div class="profile-container">
+                    <div class="profile-card">
+                        <p><strong>Name:</strong> <span id="name">Loading...</span></p>
+                        <p><strong>Gender:</strong> <span id="gender">Loading...</span></p>
+                        <p><strong>Email:</strong> <span id="email">Loading...</span></p>
+                        <p><strong>Phone:</strong> <span id="phone">Loading...</span></p>
+                        <p><strong>Membership:</strong> <span id="membership">Loading...</span></p>
+                    </div>
+
+                </div>
+                <div class="forgot-password-btn">
+                    <button id="forgotPasswordBtn" class="btn btn-link">Forgot Password?</button>
+                </div>
+
+            </section>
+
+
+        </main>
+    </div>
+    <!-- Processing Loader -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="loader"></div>
+        <p>Processing...</p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script type="module" src="dashboard.js"></script>
+</body>
+</html>

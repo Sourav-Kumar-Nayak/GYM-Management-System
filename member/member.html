@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Member Dashboard</title>
+
+    <link href="member.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div class="container">
+    <aside class="sidebar">
+        <h2>Dashboard</h2>
+        <ul>
+            <li><button onclick="showSection('receiptsSection')">📑 Bill Receipts</button></li>
+            <li><button onclick="showSection('notificationsSection')">🔔 Bill Notifications</button></li>
+        </ul>
+        <button id="logoutBtn" class="logout-button">Logout</button>
+    </aside>
+
+    <main class="main-content">
+        <div class="module-header">
+            <h1>Welcome, Member</h1>
+            <p class="module-description">Here you can view your bill receipts and payment notifications.</p>
+        </div>
+
+        <div class="member-dashboard">
+
+            <div class="dashboard-section" id="receiptsSection">
+                <h2>Bill Receipts</h2>
+                <div class="receipts-container">
+                </div>
+            </div>
+
+            <div class="dashboard-section" id="notificationsSection" style="display:none;">
+                <h2>Bill Notifications</h2>
+                <div class="notifications-container">
+                    <div class="notification-card urgent">
+                        <div class="notification-icon">⚠️</div>
+                        <div class="notification-content">
+                            <h4>Payment Due Soon</h4>
+                            <p>Your monthly membership payment is due.</p>
+                            <span class="notification-date">Due: August 25, 2025</span>
+                        </div>
+                        <button class="pay-now-btn" onclick="payBill('some-bill-id')">Pay Now</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<div id="receiptModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div id="receiptDetails">
+        </div>
+    </div>
+</div>
+
+<script type="module" src="member.js"></script>
+</body>
+</html>
