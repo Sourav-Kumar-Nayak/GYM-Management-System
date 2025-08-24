@@ -1,6 +1,7 @@
 // auth.js
 import { auth, onAuthStateChanged, signOut } from '../../config/firebase.js';
 
+
 // Check if user is admin
 export function checkAdminRole() {
     return new Promise((resolve, reject) => {

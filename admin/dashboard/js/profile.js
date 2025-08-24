@@ -55,7 +55,6 @@ export async function initProfile() {
                         alert("No email found to reset password.");
                         return;
                     }
-
                     try {
                         showLoader("Sending password reset email..."); // show loader
                         await sendPasswordResetEmail(auth, email);

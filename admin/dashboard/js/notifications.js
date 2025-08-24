@@ -1,7 +1,3 @@
-/**
- * @fileoverview Manages notification-related functionalities for the admin dashboard.
- * Handles sending, scheduling, and displaying notification history using Firebase.
- */
 
 import { auth, db, collection, getDocs, doc, addDoc, deleteDoc, Timestamp,
     showLoader, hideLoader } from '../../../config/firebase.js';
@@ -17,19 +13,14 @@ const specificMemberSelect = document.getElementById('specificMember');
 const packageTypeSelect = document.getElementById('packageType');
 const scheduleNotificationBtn = document.getElementById('scheduleNotificationBtn');
 
-/**
- * Initializes the notification section by setting up event listeners
- * and populating the member dropdown.
- */
+
 export function initNotifications() {
     setupEventListeners();
     loadNotifications();
     populateNotificationMemberSelect(); // Populate the dropdown on initialization
 }
 
-/**
- * Sets up all event listeners for the notifications management UI.
- */
+
 function setupEventListeners() {
     sendNotificationBtn.addEventListener('click', () => {
         notificationFormContainer.classList.remove('hidden');
@@ -47,23 +38,13 @@ function setupEventListeners() {
     scheduleNotificationBtn.addEventListener('click', handleScheduleNotification);
 }
 
-/**
- * Handles the change event on the notification target dropdown.
- * Toggles the visibility of specific member and package selectors.
- * @param {Event} e The event object.
- */
+
 function handleNotificationTargetChange(e) {
     const target = e.target.value;
     specificMemberSelect.classList.toggle('hidden', target !== 'specific');
     packageTypeSelect.classList.toggle('hidden', target !== 'package');
 }
 
-/**
- * Fetches member data from Firestore.
- * This function is necessary because the member.js module doesn't export
- * a function to get the raw member list.
- * @returns {Promise<Array<Object>>} An array of member objects.
- */
 async function getMembersData() {
     try {
         const snapshot = await getDocs(collection(db, 'members'));
@@ -76,9 +57,6 @@ async function getMembersData() {
     }
 }
 
-/**
- * Fetches members and populates the specific member dropdown in the notification form.
- */
 async function populateNotificationMemberSelect() {
     try {
         const members = await getMembersData();
@@ -94,9 +72,6 @@ async function populateNotificationMemberSelect() {
     }
 }
 
-/**
- * Fetches and displays the notification history from Firestore.
- */
 export async function loadNotifications() {
     showLoader();
     try {
@@ -126,10 +101,7 @@ export async function loadNotifications() {
     }
 }
 
-/**
- * Handles the submission of the notification form.
- * @param {Event} e The form submission event.
- */
+
 async function handleNotificationFormSubmit(e) {
     e.preventDefault();
     showLoader();
@@ -172,17 +144,11 @@ async function handleNotificationFormSubmit(e) {
     }
 }
 
-/**
- * Simulates the scheduling of a monthly notification.
- */
+
 function handleScheduleNotification() {
     alert('Monthly notifications have been scheduled to send out automatically.');
 }
 
-/**
- * Deletes a notification from Firestore.
- * @param {string} notificationId The ID of the document to delete.
- */
 export async function deleteNotification(notificationId) {
     showLoader();
     try {

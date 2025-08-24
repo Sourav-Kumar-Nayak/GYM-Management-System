@@ -4,6 +4,7 @@ import { getAuth, onAuthStateChanged, signOut, createUserWithEmailAndPassword, s
 import { getFirestore, collection, getDocs, doc, getDoc, addDoc, updateDoc, deleteDoc, Timestamp ,setDoc, query, where, orderBy} from "https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore.js";
 
 // ====== Firebase Config ======
+
 const firebaseConfig = {
     apiKey: "AIzaSyATSZaVVk1O0MJpWM3I2cyTsKyk6Axykoo",
     authDomain: "gym-management-system-27f0d.firebaseapp.com",
