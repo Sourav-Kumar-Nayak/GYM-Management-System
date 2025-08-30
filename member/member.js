@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (memberSnapshot.empty) {
                     console.error("Member profile not found. Redirecting to login.");
-                    window.location.href = "../Landing/index.html";
+                    window.location.href = "../index.html";
                     return;
                 }
 
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.log("Member Document ID found:", memberDocID);
             } catch (error) {
                 console.error("Error fetching member document:", error);
-                window.location.href = "../Landing/index.html";
+                window.location.href = "../index.html";
                 return;
             }
             // -----------------------------------------------------------------
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // If no user is logged in, redirect them to the login page.
             console.log("No user logged in, redirecting...");
             // IMPORTANT: Update this path to your actual login page.
-            window.location.href = "../Landing/index.html";
+            window.location.href = "../index.html";
         }
     });
 });
